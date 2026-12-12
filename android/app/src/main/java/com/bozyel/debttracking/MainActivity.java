@@ -2,6 +2,7 @@ package com.bozyel.debttracking;
 
 import android.app.Activity;
 import android.content.ContentValues;
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -9,6 +10,7 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
 import android.window.OnBackInvokedDispatcher;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
@@ -22,6 +24,9 @@ import java.io.OutputStream;
 /** Shows the Debt Tracking web app and saves Excel files to the phone. */
 public class MainActivity extends Activity {
     private WebView web;
+    private static final int PICK_PHOTO = 7;
+    private ValueCallback<Uri[]> fileCallback;
+    private Uri cameraUri;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -31,7 +36,13 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         web.setWebViewClient(new WebViewClient());
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            // Cheque photo: offer the camera and the gallery.
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                return openPhotoPicker(callback, params);
+            }
+        });
         web.addJavascriptInterface(new Bridge(), "DebtAndroid");
         setContentView(web);
         // Back swipe / back button: let the app go back a page first (Android 13 and newer).
@@ -73,6 +84,59 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("window.dtBack?String(window.dtBack()):'false'", value -> {
             if (!"\"true\"".equals(value) && !"true".equals(value)) finish();
         });
+    }
+
+    private boolean openPhotoPicker(ValueCallback<Uri[]> callback, WebChromeClient.FileChooserParams params) {
+        if (fileCallback != null) fileCallback.onReceiveValue(null);
+        fileCallback = callback;
+        cameraUri = null;
+        Intent pick = params.createIntent();
+        Intent chooser = Intent.createChooser(pick, "Cheque photo");
+        if (Build.VERSION.SDK_INT >= 29) {
+            try {
+                ContentValues v = new ContentValues();
+                v.put(MediaStore.MediaColumns.DISPLAY_NAME, "cheque_" + System.currentTimeMillis() + ".jpg");
+                v.put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg");
+                v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Debt Tracking");
+                cameraUri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+                Intent camera = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+                camera.putExtra(MediaStore.EXTRA_OUTPUT, cameraUri);
+                camera.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                chooser.putExtra(Intent.EXTRA_INITIAL_INTENTS, new Intent[] { camera });
+            } catch (Exception e) {
+                cameraUri = null;
+            }
+        }
+        try {
+            startActivityForResult(chooser, PICK_PHOTO);
+            return true;
+        } catch (Exception e) {
+            dropCameraUri();
+            fileCallback = null;
+            return false;
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != PICK_PHOTO || fileCallback == null) return;
+        Uri[] picked = null;
+        if (result == RESULT_OK) {
+            if (data != null && data.getData() != null) picked = new Uri[] { data.getData() };
+            else if (cameraUri != null) picked = new Uri[] { cameraUri };
+        }
+        if (picked == null || !picked[0].equals(cameraUri)) dropCameraUri();
+        fileCallback.onReceiveValue(picked);
+        fileCallback = null;
+        cameraUri = null;
+    }
+
+    /** Removes the empty photo entry made for the camera when the camera was not used. */
+    private void dropCameraUri() {
+        if (cameraUri == null) return;
+        try { getContentResolver().delete(cameraUri, null, null); } catch (Exception e) { }
+        cameraUri = null;
     }
 
     private final class Bridge {

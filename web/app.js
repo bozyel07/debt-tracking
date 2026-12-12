@@ -12,7 +12,7 @@ const bankName=n=>n==='Others'?t('Others'):n;
 const can={add:()=>['admin','user'].includes(st.me.role),pay:()=>['admin','user'].includes(st.me.role),edit:()=>st.me.role==='admin'};
 const $=q=>document.querySelector(q);
 const svg=p=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const IC={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',checks:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 11h7M6 14h4M17 14h1"/>',loans:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M14 14h2"/>',taxes:'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',paid:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',reports:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',plus:'<path d="M12 5v14M5 12h14"/>',left:'<path d="M15 6l-6 6 6 6"/>',right:'<path d="M9 6l6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',xl:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13l5 5M14 13l-5 5"/>'};
+const IC={book:'<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h12M8 8h7"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',checks:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 11h7M6 14h4M17 14h1"/>',loans:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M14 14h2"/>',taxes:'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',paid:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',reports:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',plus:'<path d="M12 5v14M5 12h14"/>',left:'<path d="M15 6l-6 6 6 6"/>',right:'<path d="M9 6l6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',xl:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13l5 5M14 13l-5 5"/>'};
 
 /* ---------- derived data ---------- */
 const pd=r=>L.payDay(r.due_date);
@@ -60,8 +60,50 @@ const addBtn=(k,l)=>can.add()?`<button class="fab" data-act="new" data-k="${k}">
 function vHome(){const it=[...openChecks().map(c=>({d:pd(c),h:rowCheck(c)})),...openInst().map(l=>({d:pd(l),h:rowLoan(l)}))].sort((a,b)=>a.d.localeCompare(b.d));
   return hero()+(can.add()?`<div class="addrow">${addBtn('check','shCheck')}${addBtn('loan','shLoan')}${addBtn('tax','shTax')}</div>`:'')+`<div class="sec"><h2>${t('upcoming')}</h2></div>`+(it.length?`<div class="list">${it.slice(0,30).map(x=>x.h).join('')}</div>`:`<div class="list"><div class="empty">${t('emptyUp')}</div></div>`);}
 function sumLine(list,f){const o={};CUR.forEach(c=>o[c]=0);list.forEach(x=>o[x.currency]+=f(x));return amounts(o).join(' · ');}
+/* ---------- Cheque books (çek karnesi) ---------- */
+const snum=v=>{const d=String(v??'').replace(/\D/g,'');return d?parseInt(d,10):NaN;};
+const books=()=>(st.data.books||[]).slice().sort((a,b)=>a.bank.localeCompare(b.bank,'tr')||snum(a.first)-snum(b.first));
+const voided=b=>{try{return JSON.parse(b.voided||'[]')}catch(e){return[]}};
+const padS=(n,b)=>String(n).padStart(String(b.first).length,'0');
+const usedSet=bank=>new Set(st.data.checks.filter(c=>c.bank===bank).map(c=>snum(c.check_no)).filter(n=>!isNaN(n)));
+function bookInfo(b){const used=usedSet(b.bank),vo=new Set(voided(b)),f=snum(b.first),l=snum(b.last),all=[],un=[];
+  for(let n=f;n<=l&&all.length<2000;n++){all.push(n);if(!used.has(n)&&!vo.has(n))un.push(n);}
+  return{all,unused:un,used:all.filter(n=>used.has(n)).length,voided:all.filter(n=>vo.has(n)&&!used.has(n)).length};}
+const unusedFor=bank=>books().filter(b=>b.bank===bank).flatMap(b=>bookInfo(b).unused.map(n=>padS(n,b)));
+function vBooks(){const list=books();
+  const card=b=>{const i=bookInfo(b),pct=x=>(100*x/Math.max(1,i.all.length)).toFixed(1)+'%';const vo=new Set(voided(b)),used=usedSet(b.bank);
+    const chips=i.all.map(n=>used.has(n)?'':`<button class="chip${vo.has(n)?' void':''}" data-act="serial" data-id="${b.id}" data-n="${n}" ${can.edit()?'':'disabled'}>${padS(n,b)}</button>`).join('');
+    return `<section class="book"><header><div><h3>${esc(bankName(b.bank))}</h3><p>${t('serialRange',{a:esc(b.first),b:esc(b.last),n:i.all.length})}${b.received_on?' · '+t('receivedOn')+' '+fdate(b.received_on):''}</p>${b.note?`<p>${esc(b.note)}</p>`:''}</div>${can.edit()?`<button class="iconbtn" data-act="delbook" data-id="${b.id}" aria-label="${t('delete')}">${svg(IC.x)}</button>`:''}</header>
+    <div class="bar" role="img" aria-label="${t('bookStats',{u:i.used,v:i.voided,f:i.unused.length})}"><i class="u" style="width:${pct(i.used)}"></i><i class="v" style="width:${pct(i.voided)}"></i></div>
+    <p class="stats"><span><b>${i.unused.length}</b> ${t('unusedPages')}</span><span>${i.used} ${t('usedPages')}</span>${i.voided?`<span>${i.voided} ${t('voidPages')}</span>`:''}</p>
+    ${i.unused.length||i.voided?`<div class="chips">${chips}</div>`:`<p class="hint">${t('bookFull')}</p>`}</section>`;};
+  return `<div class="sec"><h2>${t('chequeBooks')}</h2><button class="btn ghost small" data-act="nav" data-k="checks">${t('checks')}</button></div><p class="hint">${t('booksHelp')}</p>${can.add()?`<button class="fab" data-act="newbook">${svg(IC.plus)}${t('addBook')}</button>`:''}`+
+    (list.length?list.map(card).join(''):`<div class="list"><div class="empty">${t('emptyBooks')}</div></div>`);}
+function bookForm(){sheet(head(t('addBook'))+`<form id="bfrm" novalidate class="sheet" style="padding:0;max-height:none;overflow:visible;border-radius:0">
+  ${fld('b_bank',t('checkBank')+' *',`<select id="b_bank">${bankOpts('')}</select>`)}
+  ${fld('b_date',t('receivedOn'),`<input id="b_date" type="date" value="${L.today()}">`)}
+  ${fld('b_pages',t('pagesCount')+' *',`<input id="b_pages" inputmode="numeric" autocomplete="off">`)}
+  <div class="two">${fld('b_first',t('firstSerial')+' *',`<input id="b_first" inputmode="numeric" autocomplete="off">`)}${fld('b_last',t('lastSerial')+' *',`<input id="b_last" inputmode="numeric" autocomplete="off">`)}</div>
+  <p class="hint" id="bhint"></p>${fld('b_note',t('note'),`<input id="b_note" autocomplete="off">`)}
+  <p class="err" id="ferr" hidden></p><button class="btn block" type="submit">${t('save')}</button></form>`);
+  let lastTouched=false;const auto=()=>{const p=parseInt($('#b_pages').value,10),f=snum($('#b_first').value);if(!lastTouched&&p>0&&!isNaN(f))$('#b_last').value=String(f+p-1).padStart($('#b_first').value.replace(/\D/g,'').length,'0');
+    const l=snum($('#b_last').value);$('#bhint').textContent=!isNaN(f)&&!isNaN(l)&&l>=f?t('rangeHas',{n:l-f+1}):'';};
+  $('#b_pages').oninput=auto;$('#b_first').oninput=auto;$('#b_last').oninput=()=>{lastTouched=true;auto();};
+  $('#bfrm').onsubmit=e=>{e.preventDefault();document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+    const bank=$('#b_bank').value,pages=parseInt($('#b_pages').value,10),first=$('#b_first').value.replace(/\D/g,''),last=$('#b_last').value.replace(/\D/g,'');
+    const bad=id=>{$('#w-'+id).classList.add('bad');};
+    if(!bank)bad('b_bank');if(!(pages>0))bad('b_pages');if(!first)bad('b_first');if(!last)bad('b_last');if(!bank||!(pages>0)||!first||!last)return ferr(t('errRequired'));
+    const f=snum(first),l=snum(last);if(l<f){bad('b_last');return ferr(t('errRangeOrder'));}
+    if(l-f+1!==pages){bad('b_pages');bad('b_last');return ferr(t('errRangePages',{n:l-f+1,p:pages}));}
+    if(pages>500){bad('b_pages');return ferr(t('errRangeBig'));}
+    const clash=books().find(b=>b.bank===bank&&snum(b.first)<=l&&f<=snum(b.last));if(clash)return ferr(t('errRangeOverlap',{a:clash.first,b:clash.last}));
+    run(()=>api.addBook({bank,pages,first,last,received_on:$('#b_date').value||'',note:$('#b_note').value.trim(),voided:'[]'}),t('saved'));};}
+function serialSheet(b,n){const vo=voided(b),isV=vo.includes(n);
+  sheet(head(t('serialNo',{n:padS(n,b)}))+`<p class="hint">${esc(bankName(b.bank))} · ${t(isV?'serialIsVoid':'serialIsFree')}</p><div class="actions"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn ${isV?'':'danger'}" id="yes">${t(isV?'restoreSerial':'voidSerial')}</button></div>`);
+  $('#yes').onclick=()=>run(()=>api.updateBook(b.id,{voided:JSON.stringify(isV?vo.filter(x=>x!==n):[...vo,n].sort((a,c)=>a-c))}),t('saved'));}
+
 function vChecks(){const a=openChecks().filter(c=>match(c));
-  return `<div class="sec"><h2>${t('checks')}</h2><span class="sum">${sumLine(openChecks(),c=>+c.amount)}</span></div>${addBtn('check','addCheck')}<input id="q" class="search" type="search" value="${esc(st.q)}" placeholder="${t('search')}" aria-label="${t('search')}">`+(a.length?`<div class="list">${a.map(rowCheck).join('')}</div>`:`<div class="list"><div class="empty">${t('emptyChecks')}</div></div>`);}
+  return `<div class="sec"><h2>${t('checks')}</h2><span class="sum">${sumLine(openChecks(),c=>+c.amount)}</span></div><div class="addrow two-up">${addBtn('check','addCheck')}<button class="btn ghost" data-act="nav" data-k="books">${svg(IC.book)}${t('chequeBooks')}</button></div><input id="q" class="search" type="search" value="${esc(st.q)}" placeholder="${t('search')}" aria-label="${t('search')}">`+(a.length?`<div class="list">${a.map(rowCheck).join('')}</div>`:`<div class="list"><div class="empty">${t('emptyChecks')}</div></div>`);}
 function vLoans(){const a=openLoans().filter(l=>match(l,loanTitle(l)));
   return `<div class="sec"><h2>${t('loans')}</h2><span class="sum">${sumLine(openLoans(),l=>l.amount*l.remaining)}</span></div>${addBtn('loan','addLoan')}<input id="q" class="search" type="search" value="${esc(st.q)}" placeholder="${t('search')}" aria-label="${t('search')}">`+(a.length?`<div class="list">${a.map(rowLoan).join('')}</div>`:`<div class="list"><div class="empty">${t('emptyLoans')}</div></div>`);}
 function vTaxes(){const a=openTaxes().filter(l=>match(l,loanTitle(l)));
@@ -93,11 +135,11 @@ function vReports(){const r=range(),{due,paid}=repData();
   <div class="sec"><h2>${t('dueInPeriod')}</h2></div>${due.length?`<div class="list">${due.map(x=>rowR(x,false)).join('')}</div>`:`<div class="list"><div class="empty">${t('emptyReport')}</div></div>`}
   <div class="sec"><h2>${t('paidInPeriod')}</h2></div>${paid.length?`<div class="list">${paid.map(x=>rowR(x,true)).join('')}</div>`:`<div class="list"><div class="empty">${t('emptyReport')}</div></div>`}
   <button class="btn block" data-act="xlreport">${t('exportReport')}</button>`;}
-function renderApp(){const V={home:vHome,checks:vChecks,loans:vLoans,taxes:vTaxes,paid:vPaid,reports:vReports}[st.view]();
+function renderApp(){const V={home:vHome,books:vBooks,checks:vChecks,loans:vLoans,taxes:vTaxes,paid:vPaid,reports:vReports}[st.view]();
   const nav=[['home',IC.home],['checks',IC.checks],['loans',IC.loans],['taxes',IC.taxes],['paid',IC.paid],['reports',IC.reports]];
   const a=document.activeElement&&document.activeElement.id==='q'?document.activeElement.selectionStart:null;
   $('#app').innerHTML=`<div class="wrap"><div class="top"><img src="${ICON}" alt=""><h1>${t('appName')}</h1><button class="langbtn" data-act="lang" aria-label="${t('language')}">${st.lang==='tr'?'EN':'TR'}</button><button class="iconbtn" data-act="xlall" aria-label="${t('exportExcel')}" title="${t('exportExcel')}">${svg(IC.xl)}</button><button class="iconbtn" data-act="settings" aria-label="${t('settings')}">${svg(IC.gear)}</button></div>${api.demo?`<div class="banner">${t('demoBanner')} · ${t('role_'+st.me.role)}</div>`:''}${V}</div>
-  <nav class="tabs"><div>${nav.map(([k,i])=>`<button data-act="nav" data-k="${k}" ${st.view===k?'aria-current="page"':''}>${svg(i)}<span>${t(k)}</span></button>`).join('')}</div></nav>`;
+  <nav class="tabs"><div>${nav.map(([k,i])=>`<button data-act="nav" data-k="${k}" ${st.view===k||(k==='checks'&&st.view==='books')?'aria-current="page"':''}>${svg(i)}<span>${t(k)}</span></button>`).join('')}</div></nav>`;
   document.documentElement.lang=st.lang;
   if(a!==null){const q=$('#q');if(q){q.focus();try{q.setSelectionRange(a,a)}catch(e){}}}
 }
@@ -164,17 +206,39 @@ const curSeg=sel=>`<div class="seg" role="group" aria-label="${t('currency')}" i
 const fld=(id,lab,inner,cls='')=>`<label class="f ${cls}" id="w-${id}">${lab}${inner}</label>`;
 function checkForm(c){const n=!c;c=c||{currency:'TRY',due_date:'',check_no:'',bank:'',payee:'',given_bank:'',note:''};
   sheet(head(t(n?'addCheck':'editCheck'))+`<form id="frm" novalidate class="sheet" style="padding:0;max-height:none;overflow:visible;border-radius:0">
+  ${n?`<div class="scanbox"><button type="button" class="btn ghost block" data-act="scan">${svg(IC.cam)}${t('scanCheque')}</button><input type="file" id="scanfile" accept="image/*" hidden><p class="hint" id="scanst">${t('scanHelp')}</p></div>`:''}
   ${fld('due_date',t('checkDay')+' *',`<input id="due_date" type="date" value="${c.due_date}">`)}
   ${fld('amount',t('checkAmount')+' *',`<input id="amount" inputmode="decimal" autocomplete="off" value="${esc(fmtInput(c.amount))}">`)}${curSeg(c.currency)}
-  ${fld('check_no',t('checkNo')+' *',`<input id="check_no" autocomplete="off" value="${esc(c.check_no)}">`)}
   ${fld('bank',t('checkBank')+' *',`<select id="bank">${bankOpts(c.bank)}</select>`)}
+  <div id="bookpick"></div>
+  ${fld('check_no',t('checkNo')+' *',`<input id="check_no" list="serial-list" inputmode="numeric" autocomplete="off" value="${esc(c.check_no)}"><datalist id="serial-list"></datalist>`)}
   ${fld('owner',t('owner'),`<input id="owner" list="owner-list" autocomplete="off" value="${esc(c.owner||'')}"><datalist id="owner-list">${[...new Set(st.data.checks.map(x=>x.owner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr')).map(o=>`<option value="${esc(o)}">`).join('')}</datalist>`)}
   ${fld('payee',t('payee')+' *',`<input id="payee" autocomplete="off" value="${esc(c.payee)}">`)}
   ${fld('given_bank',t('givenBank'),`<select id="given_bank">${bankOpts(c.given_bank,true)}</select>`)}
   ${fld('note',t('note'),`<textarea id="note" rows="2">${esc(c.note)}</textarea>`)}
   <p class="err" id="ferr" hidden></p><button class="btn block" type="submit">${t('save')}</button></form>`);
+  const pick=()=>{const bank=$('#bank').value,list=unusedFor(bank),cur=$('#check_no').value;
+    $('#serial-list').innerHTML=list.map(x=>`<option value="${x}">`).join('');
+    $('#bookpick').innerHTML=list.length?fld('book_no',t('pickSerial',{n:list.length}),`<select id="book_no"><option value="">—</option>${list.map(x=>`<option value="${x}" ${snum(x)===snum(cur)?'selected':''}>${x}</option>`).join('')}</select>`):(bank&&books().some(b=>b.bank===bank)?`<p class="hint">${t('bookAllUsed')}</p>`:'');
+    const bp=$('#book_no');if(bp)bp.onchange=()=>{if(bp.value){$('#check_no').value=bp.value;$('#w-check_no').classList.remove('bad');}};};
+  $('#bank').addEventListener('change',pick);pick();
+  const sf=$('#scanfile');if(sf)sf.onchange=()=>{const file=sf.files[0];sf.value='';if(file)scanInto(file,pick);};
   $('#frm').onsubmit=e=>{e.preventDefault();const v=read(['due_date','check_no','owner','bank','payee','given_bank','note'],['due_date','check_no','bank','payee']);if(!v)return;
+    const dup=st.data.checks.find(x=>x.id!==c.id&&x.bank===v.bank&&snum(x.check_no)===snum(v.check_no));if(dup){$('#w-check_no').classList.add('bad');return ferr(t('errDupSerial',{p:checkTitle(dup)}));}
     run(()=>n?api.addCheck(v):api.updateCheck(c.id,v),t('saved'));};}
+async function scanInto(file,pick){const stl=$('#scanst'),btn=document.querySelector('[data-act=scan]');const say=(m,bad)=>{if(stl){stl.textContent=m;stl.classList.toggle('err',!!bad);}};
+  btn.disabled=true;say(t('scanCode'));
+  try{const r=await DT_SCAN.scan(file,s=>say(t(s==='code'?'scanCode':'scanText')));if(!$('#frm'))return;const got=[];
+    const mark=id=>{const w=$('#w-'+id);if(w){w.classList.remove('bad');w.classList.add('auto');}};
+    if(r.bankName){const o=[...$('#bank').options].find(x=>x.value.toLocaleLowerCase('tr')===r.bankName.toLocaleLowerCase('tr'));
+      if(o){$('#bank').value=o.value;mark('bank');got.push(bankName(o.value));pick();}else got.push(t('bankNotListed',{b:r.bankName}));}
+    if(r.serial){const bk=books().find(b=>b.bank===$('#bank').value&&snum(b.first)<=snum(r.serial)&&snum(r.serial)<=snum(b.last));$('#check_no').value=bk?padS(snum(r.serial),bk):r.serial;mark('check_no');got.push(t('checkNo')+' '+$('#check_no').value);
+      const bp=$('#book_no');if(bp)bp.value=[...bp.options].some(o=>o.value===$('#check_no').value)?$('#check_no').value:'';}
+    if(r.owner){$('#owner').value=r.owner;mark('owner');got.push(r.owner);}else if(r.taxId){$('#owner').value='VKN '+r.taxId;mark('owner');got.push('VKN '+r.taxId);}
+    if(r.taxId&&r.owner&&!$('#note').value)$('#note').value='VKN/TCKN '+r.taxId;
+    say(t('scanDone',{x:got.join(' · ')}));
+  }catch(e){say(t(e.message==='net'?'scanNet':'scanFail'),true);}finally{if(btn)btn.disabled=false;}}
+
 function loanForm(l,kind){kind=kind||(l?kindOf(l):'loan');const tx=kind==='tax';const n=!l;l=l||{currency:'TRY',due_date:'',loan_type:tx?'vat':'vehicle',remaining:tx?12:'',bank:'',note:''};
   const types=tx?['income','vat','corporate','sgk','withholding','mtv','other']:['vehicle','machine','commercial','other'],tl=k=>tx?t('tx_'+k):t(k);
   sheet(head(t(tx?(n?'addTax':'editTax'):(n?'addLoan':'editLoan')))+`<form id="frm" novalidate class="sheet" style="padding:0;max-height:none;overflow:visible;border-radius:0">
@@ -246,7 +310,8 @@ function sheetsAll(){const T=totals();
   const lo=[H([t('loanDay'),t('loanAmount'),t('currency'),t('loanType'),t('remaining'),t('totalRemaining'),t('payBank'),t('note')]),...openLoans().map(l=>{const r=urgency(pd(l)).near;return[cellD(pd(l),r),cellM(+l.amount,r),symN(l.currency),loanTitle(l),{v:l.remaining,s:7},cellM(l.amount*l.remaining,r),bankName(l.bank),l.note];})];
   const tx=[H([t('taxDay'),t('taxAmount'),t('currency'),t('taxType'),t('remaining'),t('totalRemaining'),t('taxOffice'),t('note')]),...openTaxes().map(l=>{const r=urgency(pd(l)).near;return[cellD(pd(l),r),cellM(+l.amount,r),symN(l.currency),loanTitle(l),{v:l.remaining,s:7},cellM(l.amount*l.remaining,r),l.bank,l.note];})];
   const pa=[H([t('paidOn'),t('dueDate'),t('kind'),t('amount'),t('currency'),t('bank'),t('checkNo'),t('payee'),t('loanType'),t('note')]),...paidList().map(p=>{const r=p.rec;return[cellD(p.paid_on),cellD(p.due_date),t(p.kind),cellM(p.amount),symN(p.currency),bankName(r.bank),r.check_no||'',r.payee||'',p.kind!=='check'?loanTitle(r):'',r.note];})];
-  return[{name:t('sheetSummary'),rows:sum,widths:[12,20,24,26,20],freeze:1},{name:t('sheetChecks'),rows:ch,widths:[14,16,8,14,24,18,26,18,30,14,9],freeze:1},{name:t('sheetLoans'),rows:lo,widths:[14,16,8,18,12,18,18,30],freeze:1},{name:t('taxes'),rows:tx,widths:[14,16,8,22,12,18,22,30],freeze:1},{name:t('sheetPaid'),rows:pa,widths:[13,13,16,16,8,18,14,26,18,30],freeze:1}];}
+  const bk=[H([t('checkBank'),t('firstSerial'),t('lastSerial'),t('pagesCount'),t('colUsed'),t('colVoid'),t('colUnused'),t('receivedOn'),t('unusedList')]),...books().map(b=>{const i=bookInfo(b);return[bankName(b.bank),b.first,b.last,{v:i.all.length,s:7},i.used,i.voided,{v:i.unused.length,s:7},b.received_on?cellD(b.received_on):'',i.unused.map(n=>padS(n,b)).join(', ')];})];
+  return[{name:t('sheetSummary'),rows:sum,widths:[12,20,24,26,20],freeze:1},{name:t('sheetChecks'),rows:ch,widths:[14,16,8,14,24,18,26,18,30,14,9],freeze:1},{name:t('chequeBooks'),rows:bk,widths:[16,12,12,9,9,9,10,13,60],freeze:1},{name:t('sheetLoans'),rows:lo,widths:[14,16,8,18,12,18,18,30],freeze:1},{name:t('taxes'),rows:tx,widths:[14,16,8,22,12,18,22,30],freeze:1},{name:t('sheetPaid'),rows:pa,widths:[13,13,16,16,8,18,14,26,18,30],freeze:1}];}
 function sheetsReport(){const r=range(),{due,paid}=repData();
   const sumRows=(h,list)=>{const o=split(list);return[[{v:h,s:7}],H([t('kind'),t('count'),...CUR.map(symN)]),[t('checks'),o.n.check,...CUR.map(c=>({v:o.check[c],s:2}))],[t('loans'),o.n.loan,...CUR.map(c=>({v:o.loan[c],s:2}))],[t('taxes'),o.n.tax,...CUR.map(c=>({v:o.tax[c],s:2}))],[{v:t('total'),s:7},o.n.check+o.n.loan+o.n.tax,...CUR.map(c=>({v:o.all[c],s:8}))],[]];};
   const summary={name:t('sheetSummary'),rows:[[{v:t('period')+': '+r.label,s:7}],[],...sumRows(t('dueInPeriod'),due),...sumRows(t('paidInPeriod'),paid)],widths:[22,10,18,18,18]};const head=d=>[t(d),t('kind'),t('amount'),t('currency'),t('bank'),t('checkNo'),t('payee'),t('loanType')];
@@ -268,6 +333,10 @@ document.addEventListener('click',async ev=>{const el=ev.target.closest('[data-a
    xlall(){return saveXlsx(sheetsAll(),`Debt-Tracking-${L.today()}.xlsx`);},
    xlreport(){return saveXlsx(sheetsReport(),`Debt-Tracking-${t('reports')}-${st.rep.kind}-${range().from}.xlsx`);},
    new(){k==='check'?checkForm():loanForm(null,k);},
+   newbook(){bookForm();},
+   scan(){const f=$('#scanfile');if(f)f.click();},
+   serial(){const b=books().find(x=>x.id===id);if(b&&can.edit())serialSheet(b,+el.dataset.n);},
+   delbook(){confirmSheet(t('confirmDelBook'),()=>run(()=>api.deleteBook(id),t('deleted')),true);},
    cur(){const w=$('#cur');w.dataset.v=k;w.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));},
    open(){detail(k,id);},
    openpaid(){const p=paidList().find(x=>x.kind===k&&x.id===id);if(p)detail(k,p.rec.id,p);},

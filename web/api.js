@@ -25,6 +25,7 @@
     const loans=[{...l(18,42750,'TRY','vat',10,'Sample Vergi Dairesi','Örnek: KDV yapılandırma'),section:'tax'},l(3,48500,'TRY','vehicle',14,'Garanti','Örnek: çekici kredisi'),l(12,2150,'USD','machine',9,'Akbank','Sample: excavator'),l(21,126000,'TRY','commercial',6,'İş Bankası',''),l(26,1800,'EUR','vehicle',4,'QNB','')];
     return{banks:[...DEFAULT_BANKS.map((n,i)=>({id:'b'+i,name:n,is_other:false,sort:(i+1)*10})),{id:'bo',name:'Others',is_other:true,sort:9999}],
       checks:[c(-1,18000,'TRY','0048213','Akbank','Yılmaz Nakliyat','Ziraat Bank','Örnek kayıt'),c(2,65000,'TRY','0048214','Akbank','Demir Lastik','Garanti','Lastik alımı'),c(6,4200,'USD','7731902','Yapı Kredi','Kaya Otomotiv','TEB',''),c(16,92500,'TRY','1120456','Halkbank','Özkan Petrol','QNB','Yakıt'),c(33,3100,'EUR','5510377','Denizbank','Arslan Yedek Parça','Akbank',''),c(-20,27500,'TRY','0048190','Akbank','Çelik Tamir','Halkbank','',-20)],
+      books:[{id:'bk1',bank:'Akbank',first:'0048201',last:'0048225',pages:25,received_on:a(-60),note:'Örnek karne',voided:'[48207]'},{id:'bk2',bank:'Halkbank',first:'1120451',last:'1120460',pages:10,received_on:a(-20),note:'',voided:'[]'}],
       loans,payments:[{id:uid(),loan_id:loans[1].id,due_date:a(-27),paid_on:a(-27),amount:48500}],users:[]};
   }
 
@@ -35,7 +36,10 @@
     async demoSignIn(role){store.set('dt_demo_role',role);return this.session={id:'demo',email:'demo@debt.tracking',role};}
     async signOut(){store.del('dt_demo_role');this.session=null;}
     reset(){this.db=seed();this.persist();}
-    async load(){this.persist();return JSON.parse(JSON.stringify(this.db));}
+    async load(){if(!this.db.books)this.db.books=[];this.persist();return JSON.parse(JSON.stringify(this.db));}
+    async addBook(v){this.need('admin','user');this.db.books.push({...v,id:uid()});this.persist();}
+    async updateBook(id,v){this.need('admin');Object.assign(this.db.books.find(b=>b.id===id),v);this.persist();}
+    async deleteBook(id){this.need('admin');this.db.books=this.db.books.filter(b=>b.id!==id);this.persist();}
     need(...r){if(!r.includes(this.session.role))throw new Error('perm');}
     async addCheck(v){this.need('admin','user');this.db.checks.push({...v,id:uid(),paid_on:null});this.persist();}
     async addLoan(v){this.need('admin','user');this.db.loans.push({...v,id:uid(),pay_day:logic.parse(v.due_date).getDate()});this.persist();}
@@ -105,10 +109,10 @@
     async signOut(){const t=this.tok;if(t)store.del('dt_cache_'+t.uid);this.tok=null;this.session=null;}
     async load(){const key='dt_cache_'+this.tok.uid;const verDoc=await this.getDoc('meta/version'),v=verDoc?verDoc.updateTime:null;
       if(v){try{const c=JSON.parse(store.get(key)||'null');if(c&&c.v===v){this.times=c.times;return c.data;}}catch(e){}}
-      let[banks,checks,loans,payments]=await Promise.all(['banks','checks','loans','loan_payments'].map(c=>this.list(c)));
+      let[banks,checks,loans,payments,books]=await Promise.all(['banks','checks','loans','loan_payments','chequebooks'].map(c=>this.list(c).catch(e=>{if(c==='chequebooks'&&e.message==='perm')return[];throw e;})));
       if(!banks.length&&this.session.role==='admin'){banks=[...DEFAULT_BANKS.map((n,i)=>({id:'b'+(i+1),name:n,is_other:false,sort:(i+1)*10})),{id:'others',name:'Others',is_other:true,sort:9999}];await this.commit(banks.map(({id,...b})=>this.set('banks/'+id,b)));}
       banks.sort((a,b)=>a.sort-b.sort||a.name.localeCompare(b.name));
-      const data={banks,checks,loans,payments};store.set(key,JSON.stringify({v,times:this.times,data}));return data;}
+      const data={banks,checks,loans,payments,books};store.set(key,JSON.stringify({v,times:this.times,data}));return data;}
     addCheck(v){return this.commit([this.set('checks/'+uid(),{...v,paid_on:null,created_by:this.session.id,created_at:new Date().toISOString()},{exists:false})]);}
     addLoan(v){return this.commit([this.set('loans/'+uid(),{...v,pay_day:logic.parse(v.due_date).getDate(),pay_seq:0,created_by:this.session.id,created_at:new Date().toISOString()},{exists:false})]);}
     updateCheck(id,v){return this.commit([this.patch('checks/'+id,v,this.fresh(id))]);}
@@ -121,6 +125,9 @@
       this.patch('loans/'+id,{remaining:l.remaining-1,pay_seq:seq,due_date:l.remaining>1?logic.nextDue(l.due_date,l.pay_day):l.due_date},this.fresh(id))]);}
     undoCheck(id){return this.commit([this.patch('checks/'+id,{paid_on:null},this.fresh(id))]);}
     undoLoanPayment(id,p,l){return this.commit([this.patch('loans/'+l.id,{remaining:l.remaining+1,due_date:p.due_date<l.due_date?p.due_date:l.due_date},this.fresh(l.id)),this.del('loan_payments/'+id)]);}
+    addBook(v){return this.commit([this.set('chequebooks/'+uid(),{...v,created_by:this.session.id},{exists:false})]);}
+    updateBook(id,v){return this.commit([this.patch('chequebooks/'+id,v,this.fresh(id))]);}
+    deleteBook(id){return this.commit([this.del('chequebooks/'+id)]);}
     addBank(name){return this.commit([this.set('banks/'+uid(),{name,is_other:false,sort:500})]);}
     deleteBank(id){return this.commit([this.del('banks/'+id)]);}
     async listUsers(){const[u,s]=await Promise.all([this.list('users'),this.getDoc('meta/setup')]);const o=s?this.decode(s).owner:null;return u.map(x=>({...x,owner:x.id===o}));}

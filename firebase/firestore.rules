@@ -80,6 +80,18 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Cheque books: users may record one; only the admin can change or delete it.
+    match /chequebooks/{id} {
+      allow read: if canRead();
+      allow create: if canAdd()
+        && request.resource.data.bank is string && request.resource.data.bank.size() > 0
+        && request.resource.data.first is string && request.resource.data.last is string
+        && request.resource.data.pages is int && request.resource.data.pages > 0 && request.resource.data.pages <= 500
+        && request.resource.data.created_by == request.auth.uid;
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
     match /loan_payments/{id} {
       allow read: if canRead();
       allow create: if canAdd()

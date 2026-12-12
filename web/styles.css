@@ -136,3 +136,21 @@ dl.det dt{color:var(--muted);font-size:13px}dl.det dd{margin:0;font-weight:600;t
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @media (prefers-reduced-motion:reduce){.shake{animation:none}}
 @media (max-height:600px){.keys{grid-template-columns:repeat(3,60px);gap:10px 20px}.keys button{width:60px;height:60px}}
+.addrow.two-up{grid-template-columns:1fr 1fr}
+.btn svg{vertical-align:-5px;margin-right:6px}
+.btn.ghost{display:inline-flex;align-items:center;justify-content:center}
+.scanbox{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:10px}
+.scanbox .btn{background:var(--chip)}
+label.f.auto input,label.f.auto select{border-color:var(--good);box-shadow:0 0 0 2px color-mix(in srgb,var(--good) 25%,transparent)}
+.book{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow)}
+.book header{display:flex;justify-content:space-between;gap:8px}
+.book h3{margin:0;font-size:15px}
+.book header p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+.book .bar{display:flex;height:8px;border-radius:5px;background:var(--chip);overflow:hidden}
+.book .bar i.u{background:var(--check)}.book .bar i.v{background:var(--danger)}
+.book .stats{margin:0;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.book .stats b{color:var(--good);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 13px/1 var(--font);font-variant-numeric:tabular-nums;padding:7px 9px;border-radius:9px;background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.chip.void{text-decoration:line-through;color:var(--danger);background:none}
+.chip:disabled{cursor:default;opacity:1}
