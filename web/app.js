@@ -181,7 +181,9 @@ function setPinFlow(){pad({title:t('newPin'),sub:t('pinHelp'),cancel:true,onPin:
 const lockAfter=()=>+(S.get('dt_lock_after')||0);
 let hiddenAt=0;
 window.dtHidden=()=>{if(!hiddenAt)hiddenAt=Date.now();};
-window.dtShown=()=>{if(!hiddenAt)return;const away=Date.now()-hiddenAt;hiddenAt=0;if(away>=lockAfter()*1000)lockNow();};
+// Taking a cheque photo opens the camera outside the app: that does not count as leaving.
+let pickingAt=0;const photoDone=()=>{pickingAt=Date.now();setTimeout(()=>{pickingAt=0;},4000);};
+window.dtShown=()=>{if(pickingAt&&Date.now()-pickingAt<15*60000){pickingAt=0;hiddenAt=0;return;}if(!hiddenAt)return;const away=Date.now()-hiddenAt;hiddenAt=0;if(away>=lockAfter()*1000)lockNow();};
 document.addEventListener('visibilitychange',()=>document.visibilityState==='hidden'?window.dtHidden():window.dtShown());
 async function signOutNow(){if(st.me)PIN.set(null);await api.signOut();st.me=null;st.data=null;st.view='home';st.hist=[];st.locked=false;closeSheet();hidePad();render();}
 
@@ -222,7 +224,7 @@ function checkForm(c){const n=!c;c=c||{currency:'TRY',due_date:'',check_no:'',ba
     $('#bookpick').innerHTML=list.length?fld('book_no',t('pickSerial',{n:list.length}),`<select id="book_no"><option value="">—</option>${list.map(x=>`<option value="${x}" ${snum(x)===snum(cur)?'selected':''}>${x}</option>`).join('')}</select>`):(bank&&books().some(b=>b.bank===bank)?`<p class="hint">${t('bookAllUsed')}</p>`:'');
     const bp=$('#book_no');if(bp)bp.onchange=()=>{if(bp.value){$('#check_no').value=bp.value;$('#w-check_no').classList.remove('bad');}};};
   $('#bank').addEventListener('change',pick);pick();
-  const sf=$('#scanfile');if(sf)sf.onchange=()=>{const file=sf.files[0];sf.value='';if(file)scanInto(file,pick);};
+  const sf=$('#scanfile');if(sf){sf.addEventListener('cancel',photoDone);sf.addEventListener('change',photoDone);}if(sf)sf.onchange=()=>{const file=sf.files[0];sf.value='';if(file)scanInto(file,pick);};
   $('#frm').onsubmit=e=>{e.preventDefault();const v=read(['due_date','check_no','owner','bank','payee','given_bank','note'],['due_date','check_no','bank','payee']);if(!v)return;
     const dup=st.data.checks.find(x=>x.id!==c.id&&x.bank===v.bank&&snum(x.check_no)===snum(v.check_no));if(dup){$('#w-check_no').classList.add('bad');return ferr(t('errDupSerial',{p:checkTitle(dup)}));}
     run(()=>n?api.addCheck(v):api.updateCheck(c.id,v),t('saved'));};}
@@ -334,7 +336,7 @@ document.addEventListener('click',async ev=>{const el=ev.target.closest('[data-a
    xlreport(){return saveXlsx(sheetsReport(),`Debt-Tracking-${t('reports')}-${st.rep.kind}-${range().from}.xlsx`);},
    new(){k==='check'?checkForm():loanForm(null,k);},
    newbook(){bookForm();},
-   scan(){const f=$('#scanfile');if(f)f.click();},
+   scan(){const f=$('#scanfile');if(f){pickingAt=Date.now();f.click();}},
    serial(){const b=books().find(x=>x.id===id);if(b&&can.edit())serialSheet(b,+el.dataset.n);},
    delbook(){confirmSheet(t('confirmDelBook'),()=>run(()=>api.deleteBook(id),t('deleted')),true);},
    cur(){const w=$('#cur');w.dataset.v=k;w.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));},
