@@ -154,3 +154,9 @@ label.f.auto input,label.f.auto select{border-color:var(--good);box-shadow:0 0 0
 .chip{font:600 13px/1 var(--font);font-variant-numeric:tabular-nums;padding:7px 9px;border-radius:9px;background:var(--chip);color:var(--ink);border:1px solid var(--line)}
 .chip.void{text-decoration:line-through;color:var(--danger);background:none}
 .chip:disabled{cursor:default;opacity:1}
+.chip.free{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent);background:color-mix(in srgb,var(--danger) 8%,var(--surface))}
+.det dd.free-t{color:var(--danger)}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin:0}.legend .chip{font-size:12px;padding:5px 8px}
+.book .bowner{color:var(--ink);font-size:13.5px}
+.bk-act{display:flex;gap:2px;align-items:flex-start}
+.chip.paid{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,transparent);background:color-mix(in srgb,var(--good) 8%,var(--surface))}
